@@ -1,102 +1,79 @@
 import java.util.Scanner;
 
-public class CGPACalculator {
+class CGPACalculator {
+
     public static void main(String[] args) {
+
         Scanner sc = new Scanner(System.in);
 
-        // Input Student ID
-        System.out.print("Enter Student ID: ");
-        String id = sc.nextLine();
+        System.out.print("Student ID: ");
+        String id = sc.next();
 
-        // Input number of courses
-        System.out.print("Enter number of courses: ");
-        int n = sc.nextInt();
+        System.out.print("No. of Courses: ");
+        int courses = sc.nextInt();
 
-        double totalCredit = 0, earnedCredit = 0, weightedSum = 0;
+        double totalPoints = 0;
+        int creditTaken = 0;
+        int creditEarned = 0;
 
-        // Loop for each course
-        for (int i = 1; i <= n; i++) {
-            System.out.println("\nCourse " + i + ":");
+        for (int i = 1; i <= courses; i++) {
+
+            System.out.println("\nCourse " + i);
 
             System.out.print("Credit (Max 3): ");
-            double credit = sc.nextDouble();
+            int credit = sc.nextInt();
 
-            System.out.print("CT (out of 30): ");
+            System.out.print("CT (Max 30): ");
             double ct = sc.nextDouble();
 
-            System.out.print("AT (out of 10): ");
+            System.out.print("AT (Max 10): ");
             double at = sc.nextDouble();
 
-            System.out.print("FE (out of 60): ");
+            System.out.print("FE (Max 60): ");
             double fe = sc.nextDouble();
 
-            double totalMarks = ct + at + fe;  // total marks of this course
-            double gradePoint = 0;
+            double marks = ct + at + fe;
 
-            // Grade point calculation using if-else
-            if (totalMarks >= 80)
-                gradePoint = 4.00;
-            else if (totalMarks >= 75)
-                gradePoint = 3.75;
-            else if (totalMarks >= 70)
-                gradePoint = 3.50;
-            else if (totalMarks >= 65)
-                gradePoint = 3.25;
-            else if (totalMarks >= 60)
-                gradePoint = 3.00;
-            else if (totalMarks >= 55)
-                gradePoint = 2.75;
-            else if (totalMarks >= 50)
-                gradePoint = 2.50;
-            else if (totalMarks >= 45)
-                gradePoint = 2.25;
-            else if (totalMarks >= 40)
-                gradePoint = 2.00;
-            else
-                gradePoint = 0.00;
+            double gp;
 
-            totalCredit += credit;
+            if (marks >= 80) gp = 4.0;
+            else if (marks >= 75) gp = 3.75;
+            else if (marks >= 70) gp = 3.5;
+            else if (marks >= 65) gp = 3.25;
+            else if (marks >= 60) gp = 3.0;
+            else if (marks >= 55) gp = 2.75;
+            else if (marks >= 50) gp = 2.5;
+            else if (marks >= 45) gp = 2.25;
+            else if (marks >= 40) gp = 2.0;
+            else gp = 0.0;
 
-            if (gradePoint > 0)
-                earnedCredit += credit;
+            creditTaken += credit;
 
-            weightedSum += gradePoint * credit;
+            if (gp > 0)
+                creditEarned += credit;
+
+            totalPoints += gp * credit;
         }
 
-        // Calculate CGPA
-        double cgpa = weightedSum / totalCredit;
+        double cgpa = totalPoints / creditTaken;
+
         String grade;
 
-        // Determine grade using if-else
-        if (cgpa >= 4.00)
-            grade = "A+";
-        else if (cgpa >= 3.75)
-            grade = "A";
-        else if (cgpa >= 3.50)
-            grade = "A-";
-        else if (cgpa >= 3.25)
-            grade = "B+";
-        else if (cgpa >= 3.00)
-            grade = "B";
-        else if (cgpa >= 2.75)
-            grade = "B-";
-        else if (cgpa >= 2.50)
-            grade = "C+";
-        else if (cgpa >= 2.25)
-            grade = "C";
-        else if (cgpa >= 2.00)
-            grade = "D";
-        else
-            grade = "F";
+        if (cgpa >= 3.75) grade = "A";
+        else if (cgpa >= 3.50) grade = "A-";
+        else if (cgpa >= 3.25) grade = "B+";
+        else if (cgpa >= 3.00) grade = "B";
+        else if (cgpa >= 2.75) grade = "B-";
+        else if (cgpa >= 2.50) grade = "C+";
+        else if (cgpa >= 2.25) grade = "C";
+        else if (cgpa >= 2.00) grade = "D";
+        else grade = "F";
 
-        // Output
-        System.out.println("\n------------------------------");
-        System.out.println("Student ID: " + id);
-        System.out.println("Credit Taken: " + totalCredit);
-        System.out.println("Credit Earned: " + earnedCredit);
-        System.out.printf("CGPA: %.2f\n", cgpa);
+        System.out.println("\nStudent ID: " + id);
+        System.out.println("Credit Taken: " + creditTaken);
+        System.out.println("Credit Earned: " + creditEarned);
+        System.out.println("CGPA: " + String.format("%.2f", cgpa));
         System.out.println("Grade: " + grade);
-        System.out.println("------------------------------");
 
         sc.close();
     }
